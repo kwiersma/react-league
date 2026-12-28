@@ -18,6 +18,9 @@ Object.defineProperty(window, 'matchMedia', {
   })),
 });
 
+// jsdom doesn't implement scrolling
+window.scrollTo = vi.fn() as any;
+
 // jsdom doesn't implement ResizeObserver either; react-data-table-component uses it
 // for its responsive/column-resize behavior.
 class ResizeObserverMock {

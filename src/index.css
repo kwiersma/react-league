@@ -12,3 +12,182 @@ table#picksTable {
 table#picksTable tr td {
   padding: 3px;
 }
+
+/* Phone layout */
+body:has(.mobile-layout) {
+  margin: 0;
+  padding: 0;
+}
+
+.mobile-layout {
+  --mobile-status-height: calc(92px + env(safe-area-inset-top));
+  --mobile-tabs-height: calc(56px + env(safe-area-inset-bottom));
+  padding: 0 env(safe-area-inset-right) var(--mobile-tabs-height) env(safe-area-inset-left);
+}
+
+.mobile-status {
+  position: sticky;
+  top: 0;
+  z-index: 1020;
+  height: var(--mobile-status-height);
+  /* Reach the screen edges in landscape, past the layout's safe area padding */
+  margin: 0 calc(-1 * env(safe-area-inset-right)) 0 calc(-1 * env(safe-area-inset-left));
+  padding: calc(8px + env(safe-area-inset-top)) calc(12px + env(safe-area-inset-right)) 0
+    calc(12px + env(safe-area-inset-left));
+  overflow: hidden;
+  color: #fff;
+  background-color: #0b162a;
+  border-bottom: solid #c83803 4px;
+}
+
+.mobile-status-line {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.mobile-status-label {
+  font-size: 0.75rem;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+.mobile-status #pickClock {
+  margin: 0 0 0 auto;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+.mobile-status-current {
+  font-size: 1.05rem;
+  font-weight: bold;
+}
+
+.mobile-status-pick {
+  flex-shrink: 0;
+  margin-left: auto;
+}
+
+.mobile-filters {
+  position: sticky;
+  top: var(--mobile-status-height);
+  z-index: 1010;
+  display: grid;
+  gap: 8px;
+  padding: 8px 12px 0;
+  background-color: var(--bs-body-bg);
+  border-bottom: 1px solid var(--bs-border-color);
+}
+
+.mobile-layout .btn,
+.mobile-layout .form-control,
+.mobile-layout .form-select {
+  min-height: 44px;
+}
+
+/* iOS zooms the page when a focused field is smaller than 16px */
+.mobile-layout .form-control,
+.mobile-layout .form-select {
+  font-size: 16px;
+}
+
+.mobile-sort {
+  display: flex;
+  justify-content: space-between;
+}
+
+.mobile-sort button {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  color: var(--bs-secondary-color);
+  text-align: left;
+  background: none;
+  border: 0;
+}
+
+.mobile-sort button:last-child {
+  text-align: right;
+}
+
+.mobile-sort button[aria-pressed='true'] {
+  color: var(--bs-body-color);
+  font-weight: bold;
+  text-decoration: underline #c83803 2px;
+  text-underline-offset: 6px;
+}
+
+.mobile-player {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 60px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--bs-border-color);
+}
+
+.mobile-player-drafted {
+  opacity: 0.75;
+}
+
+.mobile-player-rank {
+  flex: 0 0 32px;
+  color: var(--bs-secondary-color);
+}
+
+.mobile-player-info {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+
+.mobile-player-name {
+  font-size: 1rem;
+}
+
+.mobile-player-meta {
+  color: var(--bs-secondary-color);
+  font-size: 0.8rem;
+}
+
+.mobile-player-points {
+  font-weight: bold;
+}
+
+.mobile-tabs {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1030;
+  display: flex;
+  height: var(--mobile-tabs-height);
+  padding: 0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  background-color: #0b162a;
+}
+
+.mobile-tabs button {
+  flex: 1;
+  color: rgba(255, 255, 255, 0.7);
+  background: none;
+  border: 0;
+  border-top: 3px solid transparent;
+}
+
+.mobile-tabs button[aria-current='page'] {
+  color: #fff;
+  font-weight: bold;
+  border-top-color: #c83803;
+}
+
+.Toastify__toast-container.mobile-toasts {
+  /* The library resets this below 480px, which would cover the tab bar */
+  bottom: calc(64px + env(safe-area-inset-bottom));
+}
+
+/* In landscape there is no room to keep the filters pinned as well */
+@media (max-height: 500px) {
+  .mobile-filters {
+    position: static;
+  }
+}
