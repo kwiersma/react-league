@@ -33,6 +33,13 @@ describe('MobilePlayerList', () => {
     expect(names()).toEqual(['Robinson', 'Chase', 'Allen']);
   });
 
+  it('links only the player name, so tapping the rest of a row does nothing', () => {
+    render(<MobilePlayerList players={players.slice(0, 1)} />);
+    const link = screen.getByRole('link');
+    expect(link).toHaveTextContent(/^Chase, John$/);
+    expect(link).not.toHaveClass('stretched-link');
+  });
+
   it('includes drafted players with their pick and team when All is chosen', () => {
     render(<MobilePlayerList players={players} />);
     fireEvent.click(within(screen.getByRole('group', { name: 'Status' })).getByText('All'));

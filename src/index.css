@@ -136,7 +136,6 @@ body:has(.mobile-layout) {
 }
 
 .mobile-player-info {
-  position: relative;
   flex: 1;
   min-width: 0;
 }

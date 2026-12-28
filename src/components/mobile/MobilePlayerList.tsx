@@ -147,7 +147,7 @@ export class MobilePlayerList extends Component<MobilePlayerListProps, MobilePla
                 href={player.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mobile-player-name stretched-link text-truncate"
+                className="mobile-player-name text-truncate"
               >
                 {name}
               </a>
