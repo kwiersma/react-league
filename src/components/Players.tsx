@@ -236,7 +236,7 @@ export class Players extends Component<PlayersProps, PlayersState> {
               {row.lastname}, {row.firstname}
             </a>{' '}
             <br />
-            <span style={{ fontSize: '10px', paddingRight: '4px' }}>
+            <span style={{ fontSize: isTvMode ? undefined : '10px', paddingRight: '4px' }}>
               {row.team} - {row.position}
             </span>
             <Badge bg="danger">{row.nfl_status}</Badge>
@@ -285,7 +285,7 @@ export class Players extends Component<PlayersProps, PlayersState> {
         name: 'Fantasy Team',
         selector: (row: Player) => row.fantasyteam,
         sortable: true,
-        width: '30%',
+        width: '38%',
         cell: (row: Player) => {
           const team = row.fantasyteam ? (
             <div>
@@ -326,7 +326,7 @@ export class Players extends Component<PlayersProps, PlayersState> {
             </Col>
             <Col xs={12} md={9}>
               {filterRow}
-              <Row>
+              <Row className={isTvMode ? 'tv-mode' : undefined}>
                 <DataTable
                   theme={bootstrapTableTheme}
                   data={filteredPlayers}

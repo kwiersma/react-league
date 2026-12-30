@@ -184,6 +184,11 @@ describe('Players', () => {
       expect(screen.queryByText(/Mahomes/)).not.toBeInTheDocument();
       expect(screen.queryByText(/Kelce/)).not.toBeInTheDocument();
     });
+
+    it('marks the players table for TV mode styling', () => {
+      const { container } = render(<Players players={players} teams={teams} picks={picks} />);
+      expect(container.querySelector('.tv-mode .rdt_table')).toBeInTheDocument();
+    });
   });
 
   describe('edit mode', () => {
@@ -239,6 +244,11 @@ describe('Players', () => {
     it('does not show Edit buttons when not in edit mode', () => {
       render(<Players players={players} teams={teams} picks={picks} />);
       expect(screen.queryByText('Edit')).not.toBeInTheDocument();
+    });
+
+    it('does not apply TV mode styling to the players table', () => {
+      const { container } = render(<Players players={players} teams={teams} picks={picks} />);
+      expect(container.querySelector('.tv-mode')).not.toBeInTheDocument();
     });
   });
 
