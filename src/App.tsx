@@ -19,10 +19,13 @@ interface State {
   showPickbar: boolean;
 }
 
+const KEEP_ALIVE_MS = 2 * 60 * 1000;
+
 class App extends React.Component<object, State> {
   currentPick = 0;
   pusher: Pusher | undefined;
   channel: Channel | undefined;
+  keepAliveTimer: number | undefined;
 
   constructor(props: object) {
     super(props);
@@ -36,6 +39,8 @@ class App extends React.Component<object, State> {
   }
 
   public componentDidMount() {
+    this.keepAliveTimer = window.setInterval(draftAPI.keepAlive, KEEP_ALIVE_MS);
+
     draftAPI.getFantasyTeams().then((teams: FantasyTeam[]) => {
       this.setState({ teams });
     });
@@ -58,6 +63,7 @@ class App extends React.Component<object, State> {
   }
 
   componentWillUnmount() {
+    window.clearInterval(this.keepAliveTimer);
     if (this.channel) {
       this.channel.unbind_all();
     }

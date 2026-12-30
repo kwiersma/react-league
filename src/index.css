@@ -5,6 +5,12 @@ body {
   font-size: 0.9rem;
 }
 
+/* TV mode: size the players table like the rest of the page. */
+.tv-mode .rdt_head,
+.tv-mode .rdt_row {
+  font-size: inherit;
+}
+
 table#picksTable {
   width: 100%;
 }

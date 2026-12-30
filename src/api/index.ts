@@ -84,9 +84,17 @@ const savePlayer = (selectedPlayer: Player, currentRound: number, currentPick: n
   });
 };
 
+const keepAlive = () => {
+  // Stops the free Render instance from spinning down while the app is open
+  fetch(baseUrl + '/hello/', { cache: 'no-store' }).catch((error) => {
+    console.warn('keep alive failed', error);
+  });
+};
+
 export const draftAPI = {
   getFantasyTeams,
   getPlayers,
   getPicks,
   savePlayer,
+  keepAlive,
 };

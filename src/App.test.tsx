@@ -37,4 +37,29 @@ describe('should render app', () => {
     const navbar = screen.getByText('Ghetto League 2026');
     expect(navbar).toBeInTheDocument();
   });
+
+  it('should ping the server every 2 minutes until unmounted', () => {
+    vi.useFakeTimers();
+    const keepAliveMock = vi.spyOn(draftAPI, 'keepAlive').mockImplementation(() => {});
+
+    const { unmount } = render(
+      <BrowserRouter>
+        <App />
+      </BrowserRouter>,
+    );
+
+    vi.advanceTimersByTime(2 * 60 * 1000 - 1);
+    expect(keepAliveMock).not.toHaveBeenCalled();
+    vi.advanceTimersByTime(1);
+    expect(keepAliveMock).toHaveBeenCalledTimes(1);
+    vi.advanceTimersByTime(2 * 60 * 1000);
+    expect(keepAliveMock).toHaveBeenCalledTimes(2);
+
+    unmount();
+    vi.advanceTimersByTime(2 * 60 * 1000);
+    expect(keepAliveMock).toHaveBeenCalledTimes(2);
+
+    keepAliveMock.mockRestore();
+    vi.useRealTimers();
+  });
 });
