@@ -357,7 +357,9 @@ export class Players extends Component<PlayersProps, PlayersState> {
             </Form.Select>
           </Modal.Body>
           <Modal.Footer>
-            <Button variant="outline-primary" onClick={this.handleClosePlayerEdit}>Close</Button>
+            <Button variant="outline-primary" onClick={this.handleClosePlayerEdit}>
+              Close
+            </Button>
             <Button variant="success" onClick={this.saveSelectedPlayer}>
               Save Player
             </Button>
