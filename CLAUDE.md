@@ -14,6 +14,7 @@ Fantasy football draft management web app (React + TypeScript). Frontend for a D
 - **Lint**: `npm run lint` (Oxlint via `vp lint`)
 - **Format**: `npm run format` (Oxfmt via `vp fmt`)
 - **Check all**: `vp check` (format + lint + type-check in one pass)
+- **Type-check only**: `npx tsc --noEmit` (TypeScript 7.1)
 - **Run single test**: `npx vp test run src/path/to/file.test.tsx`
 
 ## Architecture
@@ -34,5 +35,6 @@ Fantasy football draft management web app (React + TypeScript). Frontend for a D
 
 - Oxfmt (replaces Prettier): 110 char width, single quotes, 2-space indent, trailing commas — configured in `vite.config.ts` `fmt` section
 - Oxlint (replaces ESLint): React rules configured in `vite.config.ts` `lint` section; no import ordering or cycle rules
+- Type checking runs inside `vp lint` / `vp check` via `lint.options.typeAware` and `typeCheck` in `vite.config.ts`, using `tsrs` (the Rust port of the TypeScript 7 compiler bundled with Vite+)
 - `@typescript-eslint/no-explicit-any` equivalent is disabled
 - React class components are used throughout (not hooks)

@@ -110,13 +110,13 @@ class App extends React.Component<object, State> {
     this.mobileQuery?.addEventListener('change', this.handleMobileQueryChange);
     document.addEventListener('visibilitychange', this.handleVisibilityChange);
 
-    draftAPI.getFantasyTeams().then((teams: FantasyTeam[]) => {
+    void draftAPI.getFantasyTeams().then((teams: FantasyTeam[]) => {
       this.setState({ teams });
     });
-    draftAPI.getPlayers().then((players: Player[]) => {
+    void draftAPI.getPlayers().then((players: Player[]) => {
       this.setState({ players });
     });
-    draftAPI.getPicks().then((picks: Pick[]) => {
+    void draftAPI.getPicks().then((picks: Pick[]) => {
       this.setState({ picks });
     });
 

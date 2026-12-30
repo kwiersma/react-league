@@ -45,8 +45,14 @@ export default defineConfig({
     },
   },
   lint: {
+    options: {
+      typeAware: true,
+      typeCheck: true,
+    },
     rules: {
       'no-unused-vars': 'off',
+      // We only spread plain data objects (PlayersFilter, window.location in tests)
+      'typescript/no-misused-spread': 'off',
     },
     plugins: ['react', 'jest', 'typescript'],
     env: {
