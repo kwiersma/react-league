@@ -36,7 +36,7 @@ describe('MobilePlayerList', () => {
   it('links only the player name, so tapping the rest of a row does nothing', () => {
     render(<MobilePlayerList players={players.slice(0, 1)} />);
     const link = screen.getByRole('link');
-    expect(link).toHaveTextContent(/^Chase, John$/);
+    expect(link.textContent).toBe('Chase, John');
     expect(link).not.toHaveClass('stretched-link');
   });
 

@@ -84,7 +84,7 @@ const savePlayer = (selectedPlayer: Player, currentRound: number, currentPick: n
     round: currentRound,
     pick: currentPick,
   };
-  fetch('/api2/player', {
+  void fetch('/api2/player', {
     method: 'POST',
     credentials: 'include',
     headers: {
