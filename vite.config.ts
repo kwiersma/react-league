@@ -33,6 +33,10 @@ export default defineConfig({
   },
   server: {
     proxy: {
+      '/hello': {
+        target: 'http://127.0.0.1:8000',
+        changeOrigin: true,
+      },
       '/api2': {
         target: 'http://127.0.0.1:8000/api2',
         changeOrigin: true,

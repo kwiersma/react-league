@@ -98,8 +98,8 @@ describe('TeamPlayers', () => {
     // Kelce is round 1, Mahomes is round 2 — Kelce should appear first
     const rows = screen.getAllByRole('row');
     // rows[0] is header, rows[1] is first data row
-    expect(rows[1]).toHaveTextContent(/Kelce/);
-    expect(rows[2]).toHaveTextContent(/Mahomes/);
+    expect(rows[1]).toHaveTextContent('Kelce');
+    expect(rows[2]).toHaveTextContent('Mahomes');
   });
 
   it('handles team with no matching players', () => {

@@ -24,10 +24,13 @@ interface State {
   isMobile: boolean;
 }
 
+const KEEP_ALIVE_MS = 2 * 60 * 1000;
+
 class App extends React.Component<object, State> {
   currentPick = 0;
   pusher: Pusher | undefined;
   channel: Channel | undefined;
+  keepAliveTimer: number | undefined;
   mobileQuery: MediaQueryList | undefined;
   // TV mode and pick entry always use the full layout
   forceFullLayout = false;
@@ -102,6 +105,8 @@ class App extends React.Component<object, State> {
   }
 
   public componentDidMount() {
+    this.keepAliveTimer = window.setInterval(draftAPI.keepAlive, KEEP_ALIVE_MS);
+
     this.mobileQuery?.addEventListener('change', this.handleMobileQueryChange);
     document.addEventListener('visibilitychange', this.handleVisibilityChange);
 
@@ -132,6 +137,7 @@ class App extends React.Component<object, State> {
   }
 
   componentWillUnmount() {
+    window.clearInterval(this.keepAliveTimer);
     this.mobileQuery?.removeEventListener('change', this.handleMobileQueryChange);
     document.removeEventListener('visibilitychange', this.handleVisibilityChange);
     this.refreshSeq++; // Ignore any refresh still in progress
