@@ -8,6 +8,7 @@ import { FantasyTeam, Pick, Player } from '../model';
 
 import { DraftOrder } from './DraftOrder';
 import { PlayerFilter, PlayersFilter } from './PlayerFilter';
+import { filterPlayers } from './playerFilters';
 import { TeamPlayers } from './TeamPlayers';
 
 interface PlayersState {
@@ -127,32 +128,6 @@ export class Players extends Component<PlayersProps, PlayersState> {
     return Players.computeCurrentTeamID(this.props.picks, this.props.teams);
   }
 
-  private filterPlayers = (): Player[] => {
-    const playersFilter = this.state.playersFilter;
-    let filteredPlayers = this.props.players;
-    filteredPlayers = filteredPlayers.filter((player) => {
-      let lastNameMatch = true;
-      if (playersFilter.lastname && playersFilter.lastname !== '') {
-        lastNameMatch = player.lastname.toLowerCase().startsWith(playersFilter.lastname.toLowerCase());
-      }
-
-      let positionMatch = true;
-      if (playersFilter.position && playersFilter.position !== '') {
-        positionMatch = player.position === playersFilter.position;
-      }
-
-      let isAvailableMatch = true;
-      if (playersFilter.isAvailable && playersFilter.isAvailable === 'drafted') {
-        isAvailableMatch = player.fantasyteam !== '';
-      } else if (playersFilter.isAvailable && playersFilter.isAvailable === 'available') {
-        isAvailableMatch = player.fantasyteam === '';
-      }
-
-      return lastNameMatch && positionMatch && isAvailableMatch;
-    });
-    return filteredPlayers;
-  };
-
   handleClosePlayerEdit = () => {
     this.setState({ showPlayerEdit: false, selectedPlayer: undefined });
   };
@@ -198,7 +173,7 @@ export class Players extends Component<PlayersProps, PlayersState> {
   };
 
   public render() {
-    let filteredPlayers = this.filterPlayers();
+    let filteredPlayers = filterPlayers(this.props.players, this.state.playersFilter);
     const { teams, players, picks } = this.props;
     const { isTvMode, isEditMode, selectedPlayer, currentRound, currentPick } = this.state;
 

@@ -26,9 +26,17 @@ const getFantasyTeams = (): Promise<FantasyTeam[]> => {
   }
 };
 
-const getPlayers = (): Promise<Player[]> => {
+// The API spells the team name `fantasyTeam` for upcoming picks but `fantasyteam` for completed ones.
+export const normalizePicks = (picks: any): Pick[] => {
+  if (!Array.isArray(picks)) {
+    return picks;
+  }
+  return picks.map((pick) => ({ ...pick, fantasyteam: pick.fantasyteam ?? pick.fantasyTeam ?? '' }));
+};
+
+const getPlayers = (forceRefresh = false): Promise<Player[]> => {
   const playersUrl = baseUrl + '/api2/players';
-  if (players) {
+  if (players && !forceRefresh) {
     return new Promise<Player[]>((resolve) => {
       return resolve(players);
     });
@@ -41,6 +49,10 @@ const getPlayers = (): Promise<Player[]> => {
         return response.json();
       })
       .then((response: any): Player[] => {
+        // Never replace good cached data with an error response
+        if (forceRefresh && !Array.isArray(response)) {
+          throw new Error('Unexpected response when refreshing players');
+        }
         players = response as Player[];
         console.log('players fetched', players.length);
         return players;
@@ -59,7 +71,7 @@ const getPicks = (): Promise<Pick[]> => {
       return response.json();
     })
     .then((response: any): Pick[] => {
-      const picks = response as Pick[];
+      const picks = normalizePicks(response);
       console.log('picks fetched', picks);
       return picks;
     });

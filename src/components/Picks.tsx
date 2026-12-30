@@ -103,13 +103,15 @@ export class Picks extends Component<PicksProps, PicksState> {
 
 interface TimerProps {
   startTime: number;
+  // When set, the timer stops counting up at this many minutes, e.g. "60:00+"
+  maxMinutes?: number;
 }
 
 interface TimerState {
   output: string;
 }
 
-class Timer extends React.Component<TimerProps, TimerState> {
+export class Timer extends React.Component<TimerProps, TimerState> {
   interval?: any;
 
   constructor(props: TimerProps) {
@@ -154,7 +156,11 @@ class Timer extends React.Component<TimerProps, TimerState> {
     } else {
       secondsStr = seconds.toString();
     }
-    const output = minutes.toString() + ':' + secondsStr;
+    const { maxMinutes } = this.props;
+    let output = minutes.toString() + ':' + secondsStr;
+    if (maxMinutes !== undefined && minutes >= maxMinutes) {
+      output = maxMinutes.toString() + ':00+';
+    }
     this.setState({ output }, () => {
       if (this.interval) {
         clearInterval(this.interval);
